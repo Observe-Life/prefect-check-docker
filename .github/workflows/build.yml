@@ -21,7 +21,3 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ghcr.io/observe-life/prefect-check:v1.0.0,ghcr.io/observe-life/prefect-check:latest
-      - name: publish-package
-        run: bash scripts/publish-package.sh
-        env:
-          GH_TOKEN_FOR_PKG: ${{ secrets.GITHUB_TOKEN }}
