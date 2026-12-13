@@ -1,7 +1,6 @@
-name: build-check-image
+name: build-image
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch: {}
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,10 +20,8 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          tags: |
-            ghcr.io/observe-life/prefect-check:${{ github.ref_name }}
-            ghcr.io/observe-life/prefect-check:latest
-      - name: make package public
-        run: curl -fsSL -X PATCH -H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/user/packages/container/prefect-check" -d '{"package_type":"container","visibility":"public"}'
+          tags: ghcr.io/observe-life/prefect-check:v1.0.0,ghcr.io/observe-life/prefect-check:latest
+      - name: publish-package
+        run: bash scripts/publish-package.sh
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN_FOR_PKG: ${{ secrets.GITHUB_TOKEN }}
